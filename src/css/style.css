@@ -1,0 +1,496 @@
+:root {
+  --azul: #00aaff;
+  --branco: #ffffff;
+  --rosa: #ff94ab;
+  --amarelo: #ffd800;
+  --roxo-fundo: #693ba0;
+  --verde-fundo: #2e7046;
+  --rosa-fundo: #ff728d;
+  --margem: 64px; /* distância das laterais */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--azul);
+  color: var(--branco);
+  font-family: "Inter", sans-serif;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* Título: 160px numa tela de 1440px, menor em telas menores */
+.titulo {
+  font-size: clamp(64px, 11.11vw, 160px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-left: calc(var(--margem) - 0.07em);
+}
+
+.linha {
+  display: block;
+  width: max-content;
+  position: relative;
+}
+
+.chave {
+  color: var(--rosa);
+  margin-left: 0;
+}
+
+.estrela {
+  position: absolute;
+  width: 0.29em;
+  height: 0.29em;
+  top: 0.11em;
+  right: -0.18em;
+  fill: var(--amarelo);
+  stroke: var(--amarelo);
+  stroke-width: 6;
+  stroke-linejoin: round; /* arredonda as pontas */
+}
+
+/* Cursor do mouse personalizado (os números 1 1 marcam a ponta que clica) */
+body,
+a,
+button,
+summary {
+  cursor: url("../assets/icons/cursor-icon.svg") 1 1, auto;
+}
+
+/* Setas */
+.seta {
+  position: absolute;
+  right: var(--margem);
+  width: 30px;
+  height: 36px;
+}
+
+.seta img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--branco);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seta--cima  { top: 54px; }
+.seta--baixo { bottom: 54px; }
+
+/* Redes sociais */
+.redes {
+  position: absolute;
+  left: calc(var(--margem) - 2px); /* compensa a folga do ícone */
+  bottom: 56px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.redes a {
+  color: var(--branco);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* O ícone do Behance é mais largo: este ajuste o mantém dentro dos 32px */
+
+/* Interações */
+a {
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+a:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--branco);
+  outline-offset: 4px;
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  :root { --margem: 24px; }
+}
+
+/* Página fixa: sem barra de rolagem nem efeito elástico */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.hero {
+  height: 100svh;
+  min-height: 0;
+  touch-action: none;
+}
+
+/* Troca de cena: só a cor e o título mudam, com esmaecimento */
+body { transition: background-color 0.7s ease; }
+body[data-cena="design"] { background: var(--rosa-fundo); }
+body[data-cena="desenvolvimento"] { background: var(--rosa-fundo); }
+
+.cenas { display: grid; align-items: center; }
+
+.cenas .titulo {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.cenas .titulo.ativa {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease 0.25s, visibility 0s 0.25s;
+}
+
+/* Setas agora são botões */
+.seta {
+  border: 0;
+  background: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.seta:hover { transform: translateY(-3px); opacity: 0.8; }
+
+.seta:focus-visible,
+.menu summary:focus-visible {
+  outline: 2px solid var(--branco);
+  outline-offset: 4px;
+}
+
+/* Menu */
+.menu {
+  position: absolute;
+  top: 54px;
+  left: var(--margem);
+  z-index: 1;
+}
+
+body[data-cena="inicio"] .menu { display: none; }
+
+.menu summary {
+  list-style: none;
+  width: 34.3px;
+  height: 32px;
+}
+
+.menu summary svg {
+  display: block;
+}
+
+.menu summary::-webkit-details-marker { display: none; }
+
+.menu nav {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.menu nav a {
+  color: var(--branco);
+  font-size: 20px;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* No design desta página a estrela fica um pouco mais baixa */
+[data-cena="design"] .titulo .estrela { top: 0.17em; }
+
+/* Na página de desenvolvimento a chave é amarela */
+[data-cena="desenvolvimento"] .titulo .chave { color: var(--amarelo); }
+
+/* Animação do menu: as barras encurtam e formam uma escada */
+
+
+
+
+/* Página de artigos */
+body[data-cena="artigos"],
+body[data-cena="artigos-colecoes"],
+body[data-cena="artigos-variaveis"] { background: var(--verde-fundo); }
+
+.titulo--artigo {
+  position: relative;
+  width: max-content;
+  translate: 0 -0.1em;
+}
+
+.artigo-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.artigo-link:hover { transform: none; opacity: 1; }
+
+
+/* Chave do título do artigo: branca, e rosa com o mouse em cima */
+.artigo-link .chave {
+  color: var(--branco);
+  transition: color 0.2s ease;
+}
+
+/* ===== Celular (design de 390 x 844) ===== */
+@media (max-width: 600px) {
+  :root { --margem: 32px; }
+
+  .titulo { font-size: 64px; margin-left: 28px; }
+
+  /* estrela proporcionalmente maior que no desktop */
+  .titulo .estrela,
+  [data-cena="design"] .titulo .estrela {
+    width: 0.5em;
+    height: 0.5em;
+    top: -0.03em;
+    right: -0.34em;
+  }
+
+  /* setas menores, mantendo 44px de área de toque */
+  .seta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+  .seta img { width: 16.5px; height: 20px; }
+  .seta--cima  { top: 20px; right: 18px; }
+  .seta--baixo { bottom: 36px; right: 18px; }
+
+  .redes { left: 27px; bottom: 44px; gap: 17px; }
+  .redes a { font-size: 26px; }
+  .redes a:last-child { width: 40px; margin-left: 2px; }
+
+
+  .menu { top: 32px; }
+
+}
+
+/* telas estreitas (ex.: 320px) */
+@media (max-width: 359px) {
+  .titulo { font-size: 56px; }
+}
+
+/* Celular: ícone de menu próprio (24 x 17) */
+@media (max-width: 600px) {
+  .menu summary { width: 24px; height: 17px; position: relative; }
+  .menu summary::after { content: ""; position: absolute; inset: -12px; } /* área de toque */
+
+  [data-cena="design"].titulo,
+  [data-cena="desenvolvimento"].titulo { margin-left: 30px; }
+  [data-cena="design"].titulo .estrela { top: calc(-0.03em + 4px); right: calc(-0.34em - 2px); }
+}
+
+/* Animação do menu (usa transform, que é fluido em qualquer navegador) */
+.menu .barra {
+  transform-box: fill-box;
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+/* aberto: as barras ficam em escada */
+.menu[open] .barra   { transform: scaleX(0.633); }
+.menu[open] .barra-1 { transform: translateX(225px) scaleX(0.633); }
+.menu[open] .barra-2 { transform: translateX(112px) scaleX(0.633); }
+
+/* passar o mouse: só em aparelhos que têm mouse (no toque o efeito ficava preso) */
+@media (hover: hover) {
+  .menu summary:hover .barra   { transform: scaleX(0.633); }
+  .menu summary:hover .barra-1 { transform: translateX(225px) scaleX(0.633); }
+  .menu summary:hover .barra-2 { transform: translateX(112px) scaleX(0.633); }
+}
+
+.menu summary .icone-mobile { display: none; }
+
+/* ===== Celular: menu e título do artigo ===== */
+@media (max-width: 600px) {
+  .menu summary .icone-desktop { display: none; }
+  .menu summary .icone-mobile { display: block; }
+
+  /* mesma animação, nas medidas do ícone de 24px */
+  .menu[open] .icone-mobile .barra   { transform: scaleX(0.633); }
+  .menu[open] .icone-mobile .barra-1 { transform: translateX(8.8px) scaleX(0.633); }
+  .menu[open] .icone-mobile .barra-2 { transform: translateX(4.4px) scaleX(0.633); }
+
+  .titulo--artigo { margin-left: 27px; translate: 0 0; }
+  .artigo-link .chave { margin-left: 0.02em; }
+}
+
+/* janela estreita com mouse (ex.: navegador reduzido no computador) */
+@media (max-width: 600px) and (hover: hover) {
+  .menu summary:hover .icone-mobile .barra   { transform: scaleX(0.633); }
+  .menu summary:hover .icone-mobile .barra-1 { transform: translateX(8.8px) scaleX(0.633); }
+  .menu summary:hover .icone-mobile .barra-2 { transform: translateX(4.4px) scaleX(0.633); }
+}
+
+/* Ícones das redes sociais (arquivos em assets/icons/) */
+.redes img { display: block; height: 32px; width: auto; }
+.redes .icone-behance { height: 28px; }
+
+@media (max-width: 600px) {
+  .redes img { height: 26px; }
+  .redes .icone-behance { height: 34px; }
+}
+
+/* ===== Artigo de design ===== */
+body[data-cena="artigos-design"],
+body[data-cena="artigos-design-ux"] { background: var(--roxo-fundo); }
+
+/* título em 3 linhas: também limita pela altura da tela */
+.titulo--design { font-size: clamp(54px, min(11.11vw, 17vh), 160px); translate: 0 0; }
+
+.titulo--design .artigo-link .estrela {
+  width: 0.45em;
+  height: 0.45em;
+  top: -0.1em;
+  right: -0.3em;
+}
+
+@media (max-width: 600px) {
+  .titulo--design { font-size: 54px; margin-left: 30px; }
+  .titulo--design .artigo-link .estrela { width: 32px; height: 32px; top: -10px; right: -20px; }
+}
+
+/* Símbolos dos artigos: brancos, e coloridos com o mouse em cima (ou ao tocar) */
+.artigo-link .estrela { filter: brightness(0) invert(1); transition: filter 0.2s ease; }
+.artigo-link .chave { color: var(--branco); }
+
+.artigo-link:active .estrela,
+.artigo-link:focus-visible .estrela { filter: none; }
+.artigo-link:active .chave,
+.artigo-link:focus-visible .chave { color: #ff95aa; }
+
+@media (hover: hover) {
+  .artigo-link:hover .estrela { filter: none; }
+  .artigo-link:hover .chave { color: #ff95aa; }
+}
+
+/* Celular e telas de toque: estrela e } sempre coloridas */
+@media (max-width: 600px), (hover: none) {
+  .artigo-link .estrela { filter: none; }
+  .artigo-link .chave { color: #ff95aa; }
+}
+
+/* ===== Celular: títulos menores (mude os valores aqui) ===== */
+@media (max-width: 600px) {
+  .titulo { font-size: 56px; }
+  .titulo.titulo--design { font-size: 46px; }
+
+  /* medidas em "em" para acompanhar o tamanho do título */
+  .titulo--design .artigo-link .estrela { width: 0.593em; height: 0.593em; top: -0.185em; right: -0.37em; }
+}
+
+@media (max-width: 359px) {
+  .titulo { font-size: 48px; }
+  .titulo.titulo--design { font-size: 42px; }
+}
+
+/* ===== Computador (design de 1440 x 1024) ===== */
+@media (min-width: 601px) {
+  .titulo { margin-left: calc(var(--margem) - 0.064em); }
+
+  [data-cena="inicio"] .chave { position: relative; top: 0.018em; margin-left: 0.05em; }
+  [data-cena="inicio"] .estrela { width: 0.25em; height: 0.25em; right: -0.213em; }
+
+  /* ícones das redes: tamanho e posição do design */
+  .redes { left: var(--margem); bottom: 60px; gap: 24px; }
+  .redes a, .redes a:last-child { width: auto; height: 32px; margin: 0; }
+  .redes .icone-linkedin { height: 28px; }
+  .redes .icone-github { height: 25px; }
+  .redes .icone-behance { height: 33px; }
+}
+
+/* ===== Regras do computador (mude os valores aqui) ===== */
+@media (min-width: 601px) {
+  /* título das páginas: 148px na tela de 1440 */
+  .titulo { font-size: clamp(64px, 10.28vw, 148px); }
+
+  /* título dos artigos: 128px na tela de 1440 */
+  .titulo.titulo--artigo { font-size: clamp(56px, 8.89vw, 128px); }
+  .titulo.titulo--design { font-size: clamp(54px, min(8.89vw, 17vh), 128px); }
+
+  /* 64px de distância da borda de baixo (laterais: --margem) */
+  .seta--baixo { bottom: 64px; }
+}
+
+/* Menu no computador: 32 x 24, barras com 4px de espaço */
+@media (min-width: 601px) {
+  .menu summary { width: 32px; height: 24px; }
+  .menu summary .icone-desktop { width: 32px; height: 24px; }
+
+  .menu[open] .icone-desktop .barra   { transform: scaleX(0.633); }
+  .menu[open] .icone-desktop .barra-1 { transform: translateX(11.7px) scaleX(0.633); }
+  .menu[open] .icone-desktop .barra-2 { transform: translateX(5.85px) scaleX(0.633); }
+}
+
+@media (min-width: 601px) and (hover: hover) {
+  .menu summary:hover .icone-desktop .barra   { transform: scaleX(0.633); }
+  .menu summary:hover .icone-desktop .barra-1 { transform: translateX(11.7px) scaleX(0.633); }
+  .menu summary:hover .icone-desktop .barra-2 { transform: translateX(5.85px) scaleX(0.633); }
+}
+
+/* =====================================================
+   Telas menores que 1440 x 1024: tudo encolhe junto.
+   --u vale 1px no tamanho do design e diminui conforme
+   a largura ou a altura da janela. max() é o mínimo.
+   ===================================================== */
+@media (min-width: 601px) {
+  :root { --u: min(1px, 100vw / 1440, 100vh / 1024); }
+
+  .titulo { font-size: max(56px, 148 * var(--u)); }
+  .titulo.titulo--artigo { font-size: max(52px, 128 * var(--u)); }
+  .titulo.titulo--design { font-size: max(48px, 128 * var(--u)); }
+
+  .menu { top: max(32px, 54 * var(--u)); }
+  .menu summary,
+  .menu summary .icone-desktop {
+    width: max(24px, 32 * var(--u));
+    height: max(18px, 24 * var(--u));
+  }
+
+  .seta { width: max(22px, 30 * var(--u)); height: max(26px, 36 * var(--u)); }
+  .seta--cima { top: max(32px, 54 * var(--u)); }
+
+  .redes { gap: max(18px, 24 * var(--u)); bottom: 60px; }
+  .redes a, .redes a:last-child { height: max(24px, 32 * var(--u)); }
+  .redes .icone-linkedin { height: max(21px, 28 * var(--u)); }
+  .redes .icone-github   { height: max(19px, 25 * var(--u)); }
+  .redes .icone-behance  { height: max(25px, 33 * var(--u)); }
+}
+
+/* ===== Margens no computador: laterais, topo e base = 48px ===== */
+@media (min-width: 601px) {
+  :root { --margem: 48px; }
+  .menu, .seta--cima { top: 48px; }
+  .seta--baixo { bottom: 48px; }
+  .redes { bottom: 44px; } /* compensa a folga interna dos ícones */
+}

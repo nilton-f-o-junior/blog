@@ -1,4 +1,8 @@
-# Coleções
+---
+titulo: Coleções
+tipo: desenvolvimento
+data: 2026-12-31
+---
 
 Uma das questões mais importantes da programação é a organização de informações e, quanto maior a quantidade de dados, mais desafiadora essa tarefa se torna. Imagine que esses dados serão adicionados e removidos constantemente e que você precisa acessá-los de forma rápida, nesse cenário, uma simples lista pode não ser mais a solução ideal.
 
@@ -8,23 +12,23 @@ Uma coleção é uma estrutura de dados que armazena múltiplos valores na Heap,
 
 Tipos:
 
-- Vec<T>: Array dinâmico;
+- `Vec<T>`: Array dinâmico;
 - Stack (via Vec): Pilha LIFO;
-- VecDeque<T>: Fila FIFO / Deque;
-- HashMap<K,V>: Chave-valor (hash);
-- HashSet<T>: Conjunto (hash);
-- BinaryHeap<T>: Fila de prioridade;
-- BTreeMap<K,V>: Chave-valor (ordenado);
-- BTreeSet<T>: Conjunto (ordenado);
-- LinkedList<T>: Lista encadeada.
+- `VecDeque<T>`: Fila FIFO / Deque;
+- `HashMap<K,V>`: Chave-valor (hash);
+- `HashSet<T>`: Conjunto (hash);
+- `BinaryHeap<T>`: Fila de prioridade;
+- `BTreeMap<K,V>`: Chave-valor (ordenado);
+- `BTreeSet<T>`: Conjunto (ordenado);
+- `LinkedList<T>`: Lista encadeada.
 
 ## Básico
 
 Antes de começar, vou definir alguns conceitos comuns e importantes:
 
-- <T> (Type): ao criar um vetor em Rust, podemos omitir o tipo, quando o compilador consegue inferir pelo contexto, porém o recomendável é colocar;
+- `<T>` (Type): ao criar um vetor em Rust, podemos omitir o tipo, quando o compilador consegue inferir pelo contexto, porém o recomendável é colocar;
 
-- <K, V> (Key, Value): o conceito de chave-valor é bem simples, imagine que ao chegar no trabalho você encontra diversos armários e cada um deles possui uma chave única, e o valor é o que você armazena dentro do armário. Em Rust, todas as chaves devem ser do mesmo tipo e todos os valores devem ser do mesmo tipo;
+- `<K, V>` (Key, Value): o conceito de chave-valor é bem simples, imagine que ao chegar no trabalho você encontra diversos armários e cada um deles possui uma chave única, e o valor é o que você armazena dentro do armário. Em Rust, todas as chaves devem ser do mesmo tipo e todos os valores devem ser do mesmo tipo;
 
 - O(1): o tempo é constante independente da quantidade de dados. Imagine o armário: você tem um armário com etiquetas. Para pegar algo, você vai direto na etiqueta certa, não importa se tem 10 ou 10 milhões de armários, você sempre vai direto ao ponto;
 
@@ -36,7 +40,7 @@ Antes de começar, vou definir alguns conceitos comuns e importantes:
 
 Conceitos importantes definidos, vamos começar a entender cada um dos tipos de coleção.
 
-## Vec<T>
+## `Vec<T>`
 
 Pode aumentar ou diminuir de tamanho, conforme a entrada e saída de dados, os dados podem ser inseridos ou removidos de qualquer posição do vetor.
 
@@ -77,7 +81,7 @@ fn main () {
 }
 ```
 
-## VecDeque<T>
+## `VecDeque<T>`
 
 É um vetor excelente quando você precisa manipular elementos nos dois extremos da coleção com frequência, funciona como uma fila dupla (double-ended queue), o que significa que você pode adicionar e remover elementos tanto no início quanto no final de forma eficiente.
 
@@ -109,7 +113,7 @@ fn main() {
 }
 ```
 
-## HashMap<K, V>
+## `HashMap<K, V>`
 
 O HashMap é a forma mais rápida de acessar um valor a partir de uma chave. Lembra do exemplo do armário? A partir do momento que você guarda algo e atribui a esse item uma chave, você pode acessar o dado rapidamente, independente do tamanho do mapa. Só um detalhe importante: não podemos ter duas chaves iguais. Se você tentar adicionar um novo valor a uma chave que já existe, o valor antigo será sobrescrito.
 
@@ -137,7 +141,7 @@ fn main() {
 }
 ```
 
-## HashSet<T>
+## `HashSet<T>`
 
 Quando você entende bem o conceito de chave e valor, fica fácil entender o HashSet, aqui só existe o valor e ele não pode se repetir. Imagine um sistema em que você tem uma lista de CPFs de diversos usuários, o CPF de 2 usuários não pode ser igual.
 
@@ -167,7 +171,7 @@ fn main() {
 
 Até aqui está bem fácil né? Se tem algo que gostaria de deixar claro é que: esse texto é para conversar um pouco sobre collections de forma mais acessível e não trabalhando detalhadamente cada ponto de cada um dos itens, buscando colocar exemplos fáceis de entender e que qualquer pessoa possa visualizar sem se perder. Caso deseje visualizar melhor e mais detalhadamente na prática cada um dos itens, recomendo ler o livro, além de diversos exemplos, conta também com questões para exercitar o conhecimento.
 
-## BinaryHeap<T>
+## `BinaryHeap<T>`
 
 Se você está criando uma lista em que a prioridade é algo importante, o Binaryheap acaba sendo a melhor opção, por ser extremamente eficiente quando precisamos acessar o maior ou o menor valor.
 
@@ -193,7 +197,7 @@ fn main() {
 }
 ```
 
-## BTreeMap<K, V>
+## `BTreeMap<K, V>`
 
 O BTreeMap é como juntar o HashMap com BinaryHeap, com uma pequena diferença os valores ao entrar se organizam, já no BinaryHeap eles ao entrar apenas se organizam para o maior ou menor ficar facilmente acessível.
 
@@ -219,7 +223,7 @@ fn main() {
 }
 ```
 
-## BTreeSet<T>
+## `BTreeSet<T>`
 
 O BTreeSet funciona seguindo a mesma lógica do BTreeMap, porém não temos valores associados, apenas chaves. Pense em uma lista de convidados: por mais que tente adicionar o mesmo nome várias vezes, ele guarda apenas 1. Não importa a ordem que foi adicionada, a lista irá se organizar sozinha e por fim a busca por um nome ou grupo de nomes é muito eficiente, pois os dados ficam organizados em ordem na árvore, evitando percorrer a lista inteira.
 
@@ -245,7 +249,7 @@ fn main() {
 }
 ```
 
-## LinkedList<T>
+## `LinkedList<T>`
 
 Quando você tem uma coleção em que precisa inserir ou remover elementos no meio com frequência, a LinkedList pode ser uma boa opção. Você cria um link entre os elementos, que pode ser simplesmente encadeada, onde cada elemento conhece apenas o próximo ou duplamente encadeada, onde cada elemento conhece o anterior e o próximo.
 
@@ -275,15 +279,15 @@ Nota: A própria equipe do Rust desencoraja o uso de LinkedList na maioria dos c
 
 | Estrutura           | Inserção/Remoção          | Acesso                | Observação              |
 |---------------------|---------------------------|-----------------------|-------------------------|
-| Vec<T>              | O(1) no final             | O(1) por índice       | O(n) ao redimensionar   |
-| Vec<T> como Stack   | O(1) no final             | O(1) no topo          | O(n) ao redimensionar   |
-| VecDeque<T>         | O(1) nos dois extremos    | O(1) por índice       | O(n) ao redimensionar   |
-| HashMap<K, V>       | O(1) médio                | O(1) médio por chave  | Sem ordem garantida     |
-| HashSet<T>          | O(1) médio                | O(1) médio            | Sem ordem, sem duplicatas |
-| BinaryHeap<T>       | O(log n)                  | O(1) no máximo        | Fila de prioridade      |
-| BTreeMap<K, V>      | O(log n)                  | O(log n) por chave    | Ordenado por chave      |
-| BTreeSet<T>         | O(log n)                  | O(log n)              | Ordenado, sem duplicatas |
-| LinkedList<T>       | O(1) nos extremos         | O(n) por posição      | Pouco usada em Rust     |
+| `Vec<T>`              | O(1) no final             | O(1) por índice       | O(n) ao redimensionar   |
+| `Vec<T>` como Stack   | O(1) no final             | O(1) no topo          | O(n) ao redimensionar   |
+| `VecDeque<T>`         | O(1) nos dois extremos    | O(1) por índice       | O(n) ao redimensionar   |
+| `HashMap<K, V>`       | O(1) médio                | O(1) médio por chave  | Sem ordem garantida     |
+| `HashSet<T>`          | O(1) médio                | O(1) médio            | Sem ordem, sem duplicatas |
+| `BinaryHeap<T>`       | O(log n)                  | O(1) no máximo        | Fila de prioridade      |
+| `BTreeMap<K, V>`      | O(log n)                  | O(log n) por chave    | Ordenado por chave      |
+| `BTreeSet<T>`         | O(log n)                  | O(log n)              | Ordenado, sem duplicatas |
+| `LinkedList<T>`       | O(1) nos extremos         | O(n) por posição      | Pouco usada em Rust     |
 
 
 O material ele foi escrito para dar um panorama geral de como funciona as coleções em Rust, quero deixar claro que, ainda será escrito um material explicando cada um dos itens detalhadamente e que no livro você vai encontrar diversos exemplos e formas de uso para que possa entender como aplicar isso no seu programa em desenvolvimento.

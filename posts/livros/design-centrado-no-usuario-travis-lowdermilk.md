@@ -1,0 +1,409 @@
+---
+titulo: Design Centrado no Usuário
+tipo: design
+data: 2026-12-31
+---
+
+Anotações e reflexões sobre o livro de Travis Lowdermilk: usabilidade, princípios de design, pesquisa com usuários e experiência do usuário
+
+## Sobre o livro
+
+Este texto reúne as anotações e reflexões feitas durante a leitura de *Design Centrado no Usuário*, de Travis Lowdermilk. A ideia não é substituir o livro, mas registrar os pontos que mais chamaram atenção e as opiniões que surgiram no processo.
+
+**Capítulos:**
+
+- Capítulo 1 - Nosso mundo mudou
+- Capítulo 2 - O que é Design Centrado no Usuário?
+- Capítulo 3 - Trabalhando com usuários
+- Capítulo 4 - Planejar
+- Capítulo 5 - Criando um manifesto pessoal
+- Capítulo 6 - Criatividade e experiência de usuário
+- Capítulo 7 - Princípios de design
+- Capítulo 8 - Reunindo feedback
+- Capítulo 9 - Estudos de usabilidade
+- Capítulo 10 - Você nunca termina
+- Capítulo 11 - Outros recursos
+
+## Capítulo 1 - Nosso mundo mudou
+
+Leia!
+
+## Capítulo 2 - O que é Design Centrado no Usuário?
+
+### DCU não é usabilidade
+
+- **Usabilidade:** está relacionada a como o ser humano interage com um produto;
+- **Interação humano-computador:** está relacionada a como o ser humano interage com produtos ligados à computação;
+- **Design centrado no usuário:** é uma mistura entre usabilidade e interação humano-computador, buscando facilitar o contato entre o humano e a máquina.
+
+Quando o ser humano passa a interagir com o computador, nasce a necessidade de facilitar esse contato. O design centrado no usuário é uma consequência lógica disso: tornar a relação diária muito mais confortável.
+
+### DCU não é subjetivo
+
+O conforto ao usar um aplicativo não é nem um pouco subjetivo, pois é o quão fácil você consegue fazer o que precisa, seja algo simples, como tirar uma foto, ou algo mais elaborado, como fazer uma pesquisa.
+
+### DCU não é apenas design
+
+Ser confortável de usar é uma coisa, ser bonito é outra diferente. Uma britadeira pode ser belíssima, mas não vai ser fácil de usar.
+
+### DCU não significa perda de tempo ou de dinheiro
+
+Leia!
+
+### DCU não é relatório de bug
+
+Leia!
+
+### DCU não é uma distração
+
+Leia!
+
+#### Resumo
+
+O capítulo aborda algumas questões bastante levantadas quando você está criando algo. Criar, planejar e decidir em design é um processo que envolve muita coisa, não apenas uma cor ou a forma de um ícone. É entender que você está resolvendo um problema da melhor forma possível, considerando a necessidade do usuário e de que forma o que está sendo pedido se encaixa no que vai ser entregue.
+
+## Capítulo 3 - Trabalhando com usuários
+
+### E se eu não tiver acesso aos usuários?
+
+Se você está criando algo, está criando para alguém! Seja você ou um grupo de pessoas, normalmente não passamos muito tempo criando algo para simplesmente descartar tudo depois; assim, sempre busque ouvir mais usuários para enxergar perspectivas diferentes do mesmo problema.
+
+Há outro detalhe importante: ao criar algo, você vai muitas vezes tentar e fracassar; por mais genial que seja sua ideia ou seu software, ele precisa de tentativas e erros para que você consiga ir melhorando.
+
+Às vezes, descartar a ideia, o desenho ou o código será a melhor coisa que você pode fazer. Nem sempre aquilo que você planejou funciona tão bem quanto imaginou, e aprender a descartar é o que permite seguir em frente.
+
+### Saber quando ouvir e quando não ouvir os usuários
+
+O usuário às vezes não sabe o que quer; outras vezes, quer demais. Acho que aqui entra o bom senso: entender o que é necessário para resolver o problema, mas não ir longe demais.
+
+O exemplo clássico é o pomodoro: em vez de ser só um cronômetro, virou bloco de notas, relógio e calculadora.
+
+### Lidando com diferentes tipos de usuários
+
+- **O informante exagerado:** apenas deixe que falem; para esse, você manda perguntas objetivas;
+- **O obcecado por controle:** pequenas tarefas funcionam bem com ele; para esse, você cria as perguntas com várias alternativas;
+- **O Advogado do Diabo:** difícil de lidar, pois nunca está bom; a esse, você deixa falar e depois pergunta: como ficaria melhor?
+- **Lidando com a negatividade:** é difícil lidar com o otimista, pois para ele tudo está bom, e, para o negativo, tudo está ruim. Melhor colocar os dois juntos.
+
+## Capítulo 4 - Planejar
+
+Planejar é um processo para o qual normalmente não temos material fácil que nos diga: *Faça isso! Siga esse caminho!* Tudo se resume a fazer e aprender com o processo; ao longo do capítulo, o autor pontua algumas coisas interessantes.
+
+### Como sei qual é o plano adequado para mim?
+
+Leia!
+
+### Criando uma definição de missão para a equipe
+
+Ter um projeto com pontos bem definidos evita dores de cabeça, então é bom deixar objetivos claros e voltar a eles para verificar se foram cumpridos:
+
+- Esse aplicativo é simples e fácil de ser usado?
+- Esse aplicativo é inovador?
+- Podemos implementar uma tecnologia mais nova para torná-lo melhor ainda?
+
+As perguntas aqui podem ajudar você a ter um direcionamento mais adiante, porém prefiro perguntas mais realistas, que se encaixam em qualquer projeto:
+
+- Esse aplicativo é simples e fácil de usar?
+- Esse aplicativo cumpre tudo o que foi definido para cumprir?
+- Existe algo difícil ou que demanda muitos passos?
+
+Esse tipo de pergunta mais direta e simples sempre leva a equipe ao mesmo caminho, e não a interpretações diferentes.
+
+### Definindo seu projeto
+
+Leia!
+
+### Coletando requisitos de usuário
+
+Leia!
+
+### Criando requisitos funcionais
+
+Esse trecho é muito bom, pois aborda os requisitos, que envolvem entender: o que o usuário quer? O que o usuário precisa? O que o aplicativo necessita?
+
+- **Requisito de usuário:** refere-se ao que o usuário necessita;
+- **Requisito funcional:** refere-se ao que o aplicativo necessita.
+
+O livro não aborda o que o usuário quer; muitas vezes isso é ignorado, pois o usuário nem sempre sabe o que quer, então gastar energia com isso, por ora, não é uma boa ideia.
+
+### Documentando modelos de dados e de fluxo de trabalho
+
+Leia!
+
+### Documentando protótipos
+
+Leia!
+
+### Revisando sua documentação
+
+Leia!
+
+## Capítulo 5 - Criando um manifesto pessoal
+
+### Exercitando restrições
+
+> "Tudo é melhor para uma tarefa e pior para outras. O truque é saber o que é o que, para que, quando, para quem, onde e, acima de tudo, por quê." — Bill Buxton
+
+Toda solução que tenta resolver milhões de problemas, no fim das contas, não resolve nenhum deles direito. Um bloco de notas é excelente para fazer anotações, mas péssimo para escrever código, pois ele não foi criado para isso. Se fosse recriado hoje, seria ótimo ou para anotações, ou para código, mas não para os dois.
+
+> "Não faça do seu aplicativo um pato!"
+
+### Construindo uma narrativa
+
+Leia!
+
+### Criando personas
+
+Leia!
+
+### Criando cenários
+
+Leia!
+
+#### Nota!
+
+Não gosto dessa prática de personas e cenários; na prática, não consigo enxergar nisso algo realmente funcional, e não apenas um momento de imaginação criativa. Para algumas pessoas e equipes pode funcionar, mas, na minha opinião e vivência prática, gosto de delimitar, entender e resolver: quanto mais se floreia algo para torná-lo romântico, menos tempo se gasta entendendo o que deve realmente ser resolvido.
+
+## Capítulo 6 - Criatividade e experiência de usuário
+
+Acho interessante como o autor aborda projetos de um jeito que faz você pensar além do código ou do visual. Por mais que o visual seja importante, ele resolve um problema, e quão bem ele faz isso define se ele é um sucesso ou um fracasso.
+
+### Ter metas de experiência de usuário
+
+- Quanto tempo seu usuário está disposto a esperar para que os elementos carreguem?
+- Como os usuários irão interagir com seu aplicativo?
+- O aplicativo é divertido de usar?
+- Qual é o tom escolhido para se comunicar com o usuário?
+
+Por mais simples que sejam essas perguntas, elas precisam ser respondidas, pois são elas que dão ao projeto seus primeiros contornos.
+
+Hoje, os usuários estão cada vez menos dispostos a esperar sua página ou sua aplicação funcionar. Além disso, a forma de interação também mudou: cada vez mais pessoas usam o celular e menos o computador; criar algo para telas grandes pode limitar seu alcance.
+
+O caráter divertido é algo que você encontrará cada vez mais em aplicativos mobile ou jogos; fora dessas categorias, dificilmente você irá se deparar com projetos sérios que brincam com o usuário, pois uma ferramenta deve solucionar um problema, e a forma como você se comunica pode fazer seu usuário não se sentir seguro nem para tentar.
+
+### Criatividade exige coragem e trabalho árduo
+
+Leia!
+
+### Pegue um lápis
+
+Leia!
+
+### Liberdade de criação
+
+Leia!
+
+### Entendendo sua meta
+
+Nos tópicos anteriores, o autor aborda o tema da criatividade, e eu gostaria de escrever um pouco sobre isso, pois não concordo com alguns pontos, mas entendo a ideia geral.
+
+O processo criativo não é muito diferente do processo de escrever um código ou aprender uma língua nova; é um processo que envolve estudo e prática.
+
+- **Estudo:** você precisa procurar, ver, entender, estudar;
+- **Prática:** você precisa pegar o lápis e fazer;
+
+Ser criativo não é apenas acordar um belo dia, imaginar uma fada e pensar: "uau, como eu sou criativo!" É acumular referências visuais, é olhar projetos e tentar entender como a pessoa fez aquilo, ler autores e pesquisar muito para estimular seu cérebro a criar caixinhas que vão lhe mostrar caminhos possíveis para aquele problema que deseja resolver.
+
+Não pense que criatividade vem sem estímulo algum, pois, se fosse fácil, qualquer pessoa já teria escrito um bestseller.
+
+Agora que você está munido de diversos caminhos, é hora de colocar no papel e começar a criar. Sim, a prática constante faz você alcançar resultados com mais facilidade; quanto mais você tenta criar algo, mais fácil será criar, seja um aplicativo ou o projeto de um site.
+
+Porém, prática demanda também organização. Muitos já fizeram o caminho que você está fazendo, logo existem muitos projetos prontos que podem lhe orientar no processo de prática. Muitos projetos reais têm regras que devem ser seguidas, pois isso impacta diretamente na experiência do usuário; mas você pode, a partir delas, pensar o diferente.
+
+Uma recomendação do autor, com a qual concordo, é que, toda vez que estiver com muita dificuldade para fazer ou desbloquear algo, pegue um lápis e desenhe. Nós, seres humanos, somos extremamente visuais, e por vezes um desenho pode desbloquear algo.
+
+### Roube (quero dizer, empreste) de outros
+
+É importante delimitar o que entendo por "roubo": tomar referências como base é importante para que você possa criar o seu. Designers, programadores, professores, artistas, todos se inspiram em tudo o que veio antes deles, pois criar sempre do zero é desgastante. Porém, a partir do que existe, é preciso seguir em frente; a partir do mesmo ponto, cada pessoa pode criar sua própria Mona Lisa, e quanto mais versões você testar, mais possibilidades vão se abrir.
+
+Se tem um site ou aplicativo de que gosto, tomo-o como referência. Veja sempre o que poderia ser feito diferente: troque cores, fontes, ícones, coisas de lugar, mude a forma como se comunica, mas não deixe que essa referência o impeça de criar algo novo, nem fique preso a ela.
+
+> "Bons artistas copiam, grandes artistas roubam." — Pablo Picasso
+
+### Criatividade exige questionamento
+
+Esse é aquele ponto que faz muita gente travar e que é normal. Quantas vezes você voltou a um projeto e se perguntou coisas como:
+
+- Essa é a melhor abordagem?
+- O que há no design ou no layout desse aplicativo de que eu gosto ou de que não gosto?
+- O que eu faria para melhorá-lo?
+
+Poucas perguntas podem mudar completamente a percepção que você tem do projeto e fazer você e ele evoluírem. Por mais que você crie coisas para jogar fora — e é assim que deve fazer, pois isso estimula sua criatividade —, você também deve manter projetos por um período maior de tempo, para que possa visualizar e entender de que forma está evoluindo.
+
+Se uma vez por ano você criar um projeto e o revisitar depois de algum tempo, vai poder ver que certas decisões não foram tão interessantes; porém, isso não o faz pior, apenas mostra a você mesmo o quanto evoluiu num espaço de tempo.
+
+## Capítulo 7 - Princípios de design
+
+### Princípio da proximidade (Princípio da Gestalt)
+
+Organizar itens em um projeto é uma tarefa que leva mais tempo à medida que o número de elementos aumenta. Essa organização tem nome: princípio da proximidade, da Gestalt.
+
+Elementos que possuem alguma relação devem permanecer juntos, e elementos que não, devem permanecer afastados. É simples e, para muitos, parece pouco importante; mas é importante, sim, pois nos sentimos melhor quando as coisas estão bem organizadas.
+
+Imagine seu site como um mercado, mas, em vez de os itens estarem organizados por seção, imagine que estão em lugares completamente diferentes; o arroz está junto do sabão em pó e, ao lado, está a ração do cachorro. Essa falta de sentido na forma como as coisas estão dispostas faz você se incomodar e gastar muito mais tempo procurando o que precisa.
+
+### Visibilidade, feedback e proeminência visual
+
+Há alguns padrões que normalmente seguimos ao desenvolver um projeto visual, usando técnicas que ajudam o usuário a entender melhor como usar o que foi criado:
+
+- **Tipografia:** de 2 a 3 famílias, com tamanhos bem definidos;
+- **Opacidade:** uma ferramenta pouco usada, na minha percepção;
+- **Proeminência:** tamanho dos objetos;
+- **Status:** toda ação deve ter uma reação e gerar alguma resposta;
+- **Cor/Contraste:** a ferramenta mais usada em qualquer projeto e que vai além do visual.
+
+### Hierarquia
+
+Todo projeto possui uma hierarquia de elementos, que vão desde o tamanho da fonte até os elementos dentro da página; é uma das coisas mais importantes e que melhor direciona o usuário para onde desejamos que ele vá para encontrar o que está procurando.
+
+Assim, conseguimos criar fluxos: o texto maior é lido antes do menor, e um ícone mais proeminente leva a uma interação muito mais rápida.
+
+### Modelos mentais e metáforas
+
+Ao longo dos anos, diversas empresas foram criando elementos, e nós fomos nos acostumando a associar cada símbolo a uma ação. O símbolo de uma tesoura tem algo relacionado a cortar; três traços estão relacionados a um menu. Trocar esses elementos por outros que o usuário ainda terá de descobrir e associar mentalmente é contraprodutivo, pois gera desconforto. Além disso, esse padrão não será seguido por nenhuma outra empresa, o que pode afastar o usuário do seu produto.
+
+### Revelação progressiva
+
+O elemento mais simples para entender esse ponto é o menu; sempre que precisamos organizar um conjunto de informações, tendemos a agrupá-las de uma forma que seja simples para o usuário entender. Os menus têm esse papel; porém, colocar tudo em um único menu é um erro.
+
+Todo e qualquer projeto precisa ser pensado de forma que você consiga entender o que vai adicionar naquele menu e também o que é desnecessário. Mesmo que alguns aplicativos precisem agrupar um número enorme de informações, eles costumam escondê-las de modo que você só interaja com elas em último caso, seguindo uma ordem lógica de prioridade.
+
+O que é mais usado aparece primeiro; o que não é, aparece depois, não só deixando o design mais limpo, mas também não sobrecarregando o usuário.
+
+### Consistência
+
+O mercado cria padrões que podemos seguir para criar consistência visual, e para o usuário isso é muito bom, pois, ao ter contato com mais de um site ou aplicativo, ele já sabe onde estão os elementos e não precisa ficar procurando.
+
+É importante entender que essa consistência deve existir dentro do seu próprio projeto; muito mais do que apenas seguir o que o mercado recomenda, você precisa criar um projeto em que os itens façam sentido entre si.
+
+### Disponibilidade e restrições
+
+Se tem algo que você não quer que o usuário faça de forma descuidada, dificulte isso da melhor forma possível; assim ele não cometerá erros indesejados.
+
+Quem desenvolve o fluxo de uso de uma aplicação é você, então você tem o controle sobre o que o usuário deve ou não deve fazer e o quão fácil ou difícil será fazê-lo.
+
+### Confirmação
+
+Ao colocar pequenas caixas de diálogo para que o usuário não faça por acidente uma determinada ação, você evita que ele se estresse ao usar seu projeto.
+
+Quantas vezes você não fechou um arquivo que estava editando sem querer? Se a caixa de diálogo apareceu, sua ação foi impedida e seu trabalho mantido; se não apareceu, tudo o que você digitou se perdeu e você teve de reescrever.
+
+### A Lei de Hick
+
+A Lei de Hick está na base do design minimalista. A ideia é simples: quanto mais informações há na tela, mais tempo o usuário gasta para fazer o que deseja.
+
+O design minimalista usa bastante esse conceito: manter na tela apenas o mínimo necessário; assim, o usuário acaba não sendo distraído por outros elementos.
+
+### Lei de Fitts
+
+O tamanho dos elementos define a precisão que o usuário terá ao interagir com eles. Imagine que o botão de enviar do seu teclado está bem menor; seria muito mais difícil clicar e enviar a mensagem.
+
+Dentro da área de desenvolvimento de interfaces temos diversas regras que definem o tamanho tanto dos elementos quanto da fonte, mas isso não quer dizer que você não possa muitas vezes fazer uso disso para mudar um pouco a forma como seu usuário irá interagir com seu projeto.
+
+## Capítulo 8 - Reunindo feedback
+
+Esse capítulo é bem interessante, pois, da mesma forma que deixa clara a importância de ter o feedback do usuário, também mostra que nem sempre é uma experiência agradável.
+
+Acho que a forma como o autor fala sobre isso é perfeita: por mais que seja útil, ninguém gosta de ver defeitos apontados em seu trabalho, ter mais trabalho a fazer ou, pior, ter de refazer algumas partes porque simplesmente não funciona como deveria.
+
+Chegar a esta altura do livro sem ter pensado na pergunta mais simples de todas ("que problema meu projeto resolve?") é complicado. Mas ela ainda pode ser feita e respondida.
+
+### Quantos usuários serão necessários?
+
+O livro recomenda, no mínimo, 5 usuários; porém, aumentar muito esse número traz pouco retorno e dificulta a análise das respostas.
+
+### Pesquisa
+
+Na parte de pesquisa, o autor aponta a escala de Likert. Ela é muito comum em testes para vagas de trabalho:
+
+- **a.** Concordo plenamente
+- ...
+- **e.** Discordo plenamente
+
+Porém, ao fazer uso dela, o ideal é pensar bem na pergunta para chegar à resposta indiretamente:
+
+**A pergunta errada:**
+
+O recurso de mensagens é útil?
+
+- **a.** Concordo plenamente
+- **b.** Concordo
+- **c.** Nem concordo nem discordo
+- **d.** Discordo
+- **e.** Discordo plenamente
+
+**A pergunta correta:**
+
+Eu uso o recurso de mensagens:
+
+- **a.** Todo dia
+- **b.** Algumas vezes por semana
+- **c.** Algumas vezes por mês
+- **d.** Raramente
+- **e.** Nunca
+
+Essa mudança sutil faz você chegar ao resultado desejado sem induzir quem está respondendo.
+
+### Conduzindo entrevistas
+
+Leia!
+
+### Análise de tarefas
+
+Esse tópico é bem interessante, pois é muito usado por quem desenha interface. A pergunta que sempre surge é: quantos cliques são necessários para realizar uma ação?
+
+A análise de tarefas nada mais é do que, depois de desenhar um fluxo de uso, parar e anotar quantos cliques o usuário vai ter de fazer para realizar uma ação, para poder reduzir esse número.
+
+### Avaliação heurística
+
+Leia!
+
+### Criação de storyboards
+
+É o básico para qualquer projeto, pois facilita a visualização da ideia e, quanto mais você se acostuma a fazer, mais consegue ver o que vai ou não funcionar.
+
+### Usando protótipos
+
+Atualmente, com a ajuda da IA, acredito que não há motivo para não criar um protótipo funcional, sendo tão importante quanto o storyboard.
+
+### Testes A/B
+
+Leia!
+
+## Capítulo 9 - Estudos de usabilidade
+
+Deste capítulo eu só digo: leia!
+
+Sendo bem sincero, há certas coisas em que teoria e prática entram em contradição; em outras, elas se complementam. Falar sobre estudos de usabilidade principalmente os citados neste capítulo e no anterior, que envolvem sessões com o usuário num ambiente controlado usando um script. Acho que um capítulo é pouco, e existem materiais melhores.
+
+Entendo a intenção do autor ao abordar o tema. Porém, quem já conduziu ou participou de um ou dois desses estudos sabe que raramente saem como o esperado: para quem conduz, a análise não é simples; para quem responde, nem sempre é fácil se expressar.
+
+## Capítulo 10 - Você nunca termina
+
+### É impossível fazer certo da primeira vez
+
+Leia!
+
+### Esteja preparado para reiniciar
+
+Esse capítulo me fez lembrar uma frase de Fábio Akita: "escreva código e jogue fora".
+
+Acredito que muitos têm dificuldade em fazer isso. Porém, jogar fora o código não é jogar fora o que foi aprendido no processo; acho que a experiência de ter de refazer e poder fazer de outra forma vale mais do que guardar meia dúzia de linhas num cofre: elas não vão agregar nada ao seu aplicativo e à sua vida.
+
+### Últimas reflexões
+
+Leia!
+
+## Capítulo 11 - Outros recursos
+
+Recomendo dar uma olhada no material disponibilizado pelo autor.
+
+## Nota
+
+O livro traz ao final de cada capítulo um resumo. Acredito que ele ajuda, mas ainda assim cada um deveria ler e extrair o que considera a ideia central. Não é um resumo ruim, mas a leitura já é tão clara que mastigar ainda mais pode ser desnecessário, embora compreensível.
+
+Este resumo contém muitos "Leia!". Enquanto estou estudando e escrevendo, vejo tópicos que não pedem comentários e que repetem algo já falado anteriormente ou complementam uma ideia anterior.
+
+Caso queira continuar estudando e aprender mais sobre outros conteúdos, [siga o link](index.html). Bons estudos!
+
+> "*A beleza que vive no ato de compartilhar algo com o outro.*" — Monja Coen

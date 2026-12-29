@@ -1,0 +1,21 @@
+{
+  "name": "blog-novo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Blog estático: artigos em Markdown geram HTML + PDF e são publicados na Vercel via GitHub Actions.",
+  "scripts": {
+    "build": "node build.js",
+    "build:no-pdf": "node build.js --no-pdf"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.13.0",
+    "marked": "^15.0.0",
+    "marked-highlight": "^2.2.4",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

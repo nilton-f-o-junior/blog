@@ -1,0 +1,1056 @@
+/* =========================================================
+   Artigo — baseado no design "1440 x 1024-06"
+   Fundo grafite, tipografia Inter, duas colunas de texto,
+   menu no topo esquerdo, baixar no topo direito e voltar
+   no canto inferior esquerdo.
+   ========================================================= */
+
+:root {
+  --grafite: #313131;
+  --branco: #ffffff;
+  --selecao: #2e7046;
+  --link: #9adbb0;
+  --link-hover: #ffffff;
+
+  /* ===== Tipografia (mude somente os valores) =====
+     Título .......... Bold 56
+     Subtítulo ....... Bold 36
+     Subtítulo 2 ..... Bold 26
+     Subtítulo 3 ..... Bold 20
+     Texto ........... Regular 20
+     Os valores encolhem junto com a largura da janela
+     e voltam ao tamanho cheio a partir de 1440px.
+     ============================================== */
+  --titulo: clamp(40px, 3.889vw, 56px);
+  --sub1: clamp(28px, 2.5vw, 36px);
+  --sub2: clamp(22px, 1.806vw, 26px);
+  --sub3: clamp(18px, 1.389vw, 20px);
+  --texto: clamp(17px, 1.389vw, 20px);
+
+  /* ===== Medidas do layout (1440 x 1024) =====
+     margens de 64px, colunas de 608px e 624px, vão de 80px */
+  --margem: clamp(32px, 4.444vw, 64px);
+  --vao: clamp(32px, 5.556vw, 80px);
+  --largura: 1440px;
+  --borda: max(var(--margem), calc((100% - var(--largura)) / 2 + var(--margem)));
+  --topo: 56px;
+  --base: 64px;
+  --ritmo: 24px; /* espaço vertical entre blocos de conteúdo */
+
+  /* Fator dos ícones no computador: vale 1px em 1440 x 1024 e
+     encolhe junto com a tela, igual ao style.css (index.html) */
+  --u: min(1px, 100vw / 1440, 100vh / 1024);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scrollbar-color: #6a6a6a var(--grafite);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--grafite);
+  color: var(--branco);
+  font-family: "Inter", sans-serif;
+  font-size: var(--texto);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Cursor personalizado só nos elementos clicáveis; o texto usa o cursor de texto */
+a, button, summary { cursor: url("../assets/icons/cursor-icon.svg") 1 1, pointer; }
+.artigo p, .artigo li, .artigo blockquote, .artigo td, .artigo th, .artigo pre { cursor: text; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--branco);
+  outline-offset: 4px;
+}
+
+::selection { background: var(--selecao); color: var(--branco); }
+
+/* Link "Pular para o artigo": fica escondido até receber foco pelo teclado */
+.pular {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: var(--branco);
+  color: var(--grafite);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.pular:focus {
+  transform: translateY(0);
+}
+.artigo:focus {
+  outline: none;
+}
+
+/* O artigo de design usa a seleção e os links roxos; o de desenvolvimento, verdes */
+body[data-tipo="design"] { --selecao: #693ba0; --link: #d3b8f4; }
+
+/* ===== Ícones fixos: menu (esquerda), baixar (direita) e voltar ===== */
+
+/* Menu: 32 x 24 no canto superior esquerdo */
+.menu {
+  position: fixed;
+  top: var(--topo);
+  left: var(--borda);
+  z-index: 4;
+  padding: 12px;
+  margin: -12px;
+  background: var(--grafite); /* esconde o texto que passa por baixo ao rolar */
+  opacity: 0.7;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+.menu:hover,
+.menu[open] { opacity: 1; }
+.menu:has(summary:focus-visible) { opacity: 1; }
+
+.menu summary {
+  display: block;
+  position: relative;
+  list-style: none;
+  width: 32px;
+  height: 24px;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; position: absolute; inset: -12px; } /* área de toque */
+.menu summary svg { display: block; width: 100%; height: 100%; }
+.menu summary .icone-mobile { display: none; }
+
+.menu nav {
+  display: grid;
+  gap: 12px;
+  min-width: 360px; /* o painel aberto cobre o título que fica atrás */
+  max-height: calc(100vh - var(--topo) - 84px);
+  max-height: calc(100svh - var(--topo) - 84px);
+  margin-top: 20px;
+  padding: 4px 16px 12px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  background: var(--grafite);
+}
+
+.menu nav a {
+  width: max-content;
+  color: var(--branco);
+  font-size: 18px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.menu nav a:hover { opacity: 0.7; }
+
+/* Títulos principais ("##") do artigo atual, gerados pelo build.js */
+.menu-titulos {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+.menu-titulos a { width: auto; }
+.menu-titulos a.ativo {
+  color: var(--link);
+  font-weight: 700;
+}
+.menu-titulos a.ativo:hover { opacity: 1; }
+
+/* Animação do menu: as barras encurtam e formam uma escada */
+.menu .barra {
+  transform-box: fill-box;
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.menu[open] .icone-desktop .barra   { transform: scaleX(0.633); }
+.menu[open] .icone-desktop .barra-1 { transform: translateX(11.7px) scaleX(0.633); }
+.menu[open] .icone-desktop .barra-2 { transform: translateX(5.85px) scaleX(0.633); }
+
+@media (hover: hover) {
+  .menu summary:hover .icone-desktop .barra   { transform: scaleX(0.633); }
+  .menu summary:hover .icone-desktop .barra-1 { transform: translateX(11.7px) scaleX(0.633); }
+  .menu summary:hover .icone-desktop .barra-2 { transform: translateX(5.85px) scaleX(0.633); }
+}
+
+/* Baixar: 24 x 26 no canto superior direito */
+.baixar {
+  position: fixed;
+  top: var(--topo);
+  right: var(--borda);
+  width: 24px;
+  height: 26px;
+  border: 0;
+  background: var(--grafite);
+  box-shadow: 0 0 0 12px var(--grafite); /* esconde o texto que passa por baixo */
+  z-index: 3;
+  opacity: 0.7;
+  transition: transform 0.2s ease, opacity 0.25s ease, visibility 0s;
+}
+.baixar img { display: block; width: 100%; height: 100%; }
+.baixar:hover { transform: translateY(2px); opacity: 1; }
+.baixar:focus-visible { opacity: 1; }
+
+/* Voltar: seta de 30 x 25 no canto inferior esquerdo */
+.voltar {
+  position: fixed;
+  left: calc(var(--borda) - 12px);
+  bottom: calc(var(--base) - 12px);
+  display: block;
+  padding: 12px; /* área de toque e máscara sobre o texto */
+  background: var(--grafite);
+  line-height: 0;
+  z-index: 3;
+  opacity: 0.7;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+.voltar:hover,
+.voltar:focus-visible {
+  opacity: 1;
+}
+.voltar img {
+  display: block;
+  width: 30px;
+  height: 25px;
+  transition: transform 0.2s ease;
+}
+.voltar:hover img { transform: translateX(-4px); }
+
+/* Topo: seta para cima no canto inferior direito, espelhando a de voltar */
+.topo {
+  position: fixed;
+  right: calc(var(--borda) - 12px);
+  bottom: calc(var(--base) - 12px);
+  display: block;
+  padding: 12px; /* área de toque e máscara sobre o texto */
+  background: var(--grafite);
+  line-height: 0;
+  z-index: 3;
+  opacity: 0.7;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+.topo:hover,
+.topo:focus-visible {
+  opacity: 1;
+}
+.topo img {
+  display: block;
+  width: 25px;
+  height: 30px;
+  transition: transform 0.2s ease;
+}
+.topo:hover img { transform: translateY(-4px); }
+
+/* Enquanto o artigo rola, menu, download e setas somem para não cobrir o
+   texto e reaparecem a 70% quando a rolagem para (o js/artigo.js controla a
+   classe "rolhando"). Ao passar o mouse (ou focar pelo teclado), ficam com
+   opacidade total. O menu aberto permanece visível. */
+html.rolhando .menu:not([open]),
+html.rolhando .baixar,
+html.rolhando .voltar,
+html.rolhando .topo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+}
+html.rolhando .menu:not([open]),
+html.rolhando .baixar { transform: translateY(-8px); }
+html.rolhando .voltar,
+html.rolhando .topo { transform: translateY(8px); }
+
+/* No computador os ícones encolhem junto com a tela abaixo de 1440 x 1024
+   (--u vale 1px no tamanho cheio). Os mínimos evitam ícones minúsculos em
+   telas muito pequenas; no celular valem os tamanhos fixos do bloco abaixo. */
+@media (min-width: 601px) {
+  .menu summary {
+    width: clamp(20px, 32 * var(--u), 32px);
+    height: clamp(15px, 24 * var(--u), 24px);
+  }
+  .baixar {
+    width: clamp(15px, 24 * var(--u), 24px);
+    height: clamp(16.25px, 26 * var(--u), 26px);
+  }
+  .voltar img {
+    width: clamp(18px, 30 * var(--u), 30px);
+    height: clamp(15px, 25 * var(--u), 25px);
+  }
+  .topo img {
+    width: clamp(15px, 25 * var(--u), 25px);
+    height: clamp(18px, 30 * var(--u), 30px);
+  }
+}
+
+/* ===== Conteúdo em duas colunas ===== */
+.artigo {
+  width: 100%;
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding: 130px var(--margem) 120px;
+  display: grid;
+  grid-template-columns: minmax(0, 608fr) minmax(0, 624fr);
+  column-gap: var(--vao);
+  align-items: start;
+  overflow-wrap: break-word;
+}
+
+/* espaçamento entre as seções de uma mesma coluna */
+.coluna > * + * { margin-top: 48px; }
+.coluna > h1 + * { margin-top: 0; }
+
+/* Espaçamento entre blocos de conteúdo: vale para parágrafos, listas,
+   código, citações, tabelas e imagens (inclusive quando vêm antes de
+   um parágrafo, como imagem → legenda). */
+.artigo :where(p, ul, ol, pre, .bloco-codigo, blockquote, table, figure, .midia) + :where(p, ul, ol, pre, .bloco-codigo, blockquote, table, figure, .midia) {
+  margin-top: var(--ritmo);
+}
+
+.artigo h1,
+.artigo h2,
+.artigo h3,
+.artigo h4 {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  scroll-margin-top: 120px; /* âncoras do menu não ficam atrás dos ícones fixos */
+}
+
+.artigo h1 { font-size: var(--titulo); margin-bottom: 14px; }
+.artigo h2 { font-size: var(--sub1); margin: 32px 0; }
+.artigo h3 { font-size: var(--sub2); margin: 32px 0; }
+.artigo h4 { font-size: var(--sub3); margin: 28px 0 16px; }
+.artigo section > :first-child { margin-top: 0; }
+
+/* Data, tipo e tempo de leitura */
+.artigo p.artigo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 2px;
+  margin-bottom: 32px;
+  font-size: 10px;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+.artigo-meta > * + *::before {
+  content: "·";
+  display: inline-block;
+  margin: 0 8px;
+  opacity: 0.6;
+}
+.artigo-meta time { white-space: nowrap; }
+
+/* Âncoras clicáveis ao lado dos títulos */
+.artigo .ancora {
+  display: inline-block;
+  margin-left: 0.25em;
+  color: inherit;
+  font-size: 0.75em;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0.45;
+  vertical-align: baseline;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+.artigo .ancora:hover,
+.artigo .ancora:focus-visible {
+  color: var(--link);
+  opacity: 1;
+  text-decoration: none;
+}
+
+.artigo p {
+  font-size: var(--texto);
+  line-height: 1.6;
+}
+.artigo p + p { margin-top: var(--ritmo); }
+
+.artigo ul,
+.artigo ol {
+  padding-left: 1.4em;
+}
+.artigo li + li { margin-top: .35em; }
+.artigo li > p { margin: 0; }
+.artigo li > p + p { margin-top: .6em; }
+.artigo li > ul,
+.artigo li > ol { margin-top: .35em; }
+
+.artigo em, .artigo i { font-style: italic; }
+.artigo strong, .artigo b { font-weight: 700; }
+
+.artigo a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent);
+  text-underline-offset: .18em;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.artigo a:hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+.artigo code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+}
+
+/* Títulos com `código` no Markdown (ex.: ## `BinaryHeap<T>`) ficam iguais
+   aos demais títulos, sem a caixa cinza do código inline. */
+.artigo h1 code,
+.artigo h2 code,
+.artigo h3 code,
+.artigo h4 code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.midia {
+  display: block;
+  width: 100%;
+  aspect-ratio: 504 / 288;
+  margin-top: var(--ritmo);
+  background: #d9d9d9;
+  object-fit: cover;
+}
+
+/* Imagens reais dos artigos: mostram a proporção original, sem corte */
+.artigo .midia--natural {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+}
+
+.artigo small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.75em;
+  line-height: 1.3;
+  opacity: 0.75;
+}
+
+/* Figuras semânticas: imagem + legenda/fonte em <figure>/<figcaption>.
+   Legenda centralizada em 12px e fonte em 10px, ambas sem itálico. */
+.figura {
+  margin-top: var(--ritmo);
+}
+.figura .midia {
+  margin-top: 0;
+}
+.figura figcaption,
+.artigo .midia + p:has(small) {
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+.figura figcaption {
+  margin-top: 8px;
+}
+.figura figcaption small,
+.artigo .midia + p:has(small) small {
+  margin-top: 4px;
+  font-size: 10px;
+}
+.figura figcaption em,
+.figura figcaption i,
+.artigo .midia + p:has(small) em,
+.artigo .midia + p:has(small) i {
+  font-style: normal;
+}
+
+/* Vídeos: na tela vale o player; no PDF entra o placeholder (vídeo local)
+   ou o link externo clicável, definidos no bloco de impressão. */
+.figura-video video,
+.figura-video iframe {
+  width: 100%;
+  border: 0;
+}
+.video-impressao {
+  display: none;
+}
+
+/* Imagem do artigo clicável para ampliar */
+.artigo img.midia {
+  cursor: zoom-in;
+}
+.artigo img.midia:focus-visible {
+  outline: 2px solid var(--branco);
+  outline-offset: 4px;
+}
+
+/* Imagem ampliada (lightbox): clique na imagem ou fora dela fecha */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(16px, 3vw, 32px);
+  border: 0;
+  background: rgba(22, 22, 22, 0.94);
+  cursor: zoom-out;
+  overflow: hidden;
+}
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox::backdrop {
+  background: rgba(12, 12, 12, 0.85);
+}
+.lightbox img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+html.lightbox-aberta {
+  overflow: hidden;
+}
+
+/* Pré-visualização do PDF antes de baixar */
+.pdf-preview {
+  position: fixed;
+  inset: 0;
+  width: min(1100px, calc(100vw - 32px));
+  height: min(880px, calc(100vh - 32px));
+  height: min(880px, calc(100dvh - 32px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: #262626;
+  color: var(--branco);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.pdf-preview:not([open]) {
+  display: none;
+}
+.pdf-preview[open] {
+  display: flex;
+  flex-direction: column;
+}
+.pdf-preview::backdrop {
+  background: rgba(12, 12, 12, 0.8);
+}
+.pdf-preview-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--grafite);
+}
+.pdf-preview-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.pdf-preview-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.pdf-preview-baixar,
+.pdf-preview-fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+.pdf-preview-baixar {
+  background: var(--selecao);
+  color: var(--branco);
+}
+.pdf-preview-baixar:hover {
+  color: var(--branco);
+  filter: brightness(1.12);
+}
+.pdf-preview-fechar {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: var(--branco);
+  cursor: pointer;
+}
+.pdf-preview-fechar:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.pdf-preview-quadro {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #fff;
+}
+.pdf-preview-quadro[hidden],
+.pdf-preview-paginas[hidden] {
+  display: none;
+}
+
+/* No celular o PDF é renderizado em canvases (PDF.js), já que o iframe
+   nativo não mostra o arquivo direito nesses navegadores. */
+.pdf-preview-paginas {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: #1f1f1f;
+}
+.pdf-preview-paginas canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.pdf-preview-status {
+  margin: auto;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+.pdf-preview-status a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+html.pdf-preview-aberta {
+  overflow: hidden;
+}
+
+.artigo blockquote {
+  margin-top: var(--ritmo);
+  padding-left: 20px;
+  border-left: 3px solid rgba(255, 255, 255, 0.35);
+  font-style: italic;
+}
+
+.artigo pre {
+  margin-top: var(--ritmo);
+  padding: 18px 20px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 0.875em;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.artigo pre code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* Blocos de código: rótulo da linguagem, botão de copiar e destaque de sintaxe */
+.bloco-codigo {
+  margin-top: var(--ritmo);
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.28);
+}
+.bloco-codigo pre {
+  margin-top: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.codigo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px 8px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.codigo-linguagem {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.copiar-codigo {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--branco);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.copiar-codigo:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.copiar-codigo.copiado {
+  border-color: transparent;
+  background: var(--selecao);
+}
+
+/* Cores do highlight.js sobre o fundo escuro do artigo */
+.hljs { color: #f2f2f2; }
+.hljs-comment,
+.hljs-quote { color: #99a39b; font-style: italic; }
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-doctag { color: #d3b8f4; }
+.hljs-string,
+.hljs-regexp,
+.hljs-addition { color: #9adbb0; }
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet { color: #f0b98d; }
+.hljs-title,
+.hljs-title.function_,
+.hljs-section { color: #8ec9f5; }
+.hljs-type,
+.hljs-built_in,
+.hljs-class .hljs-title { color: #f3d67a; }
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params { color: #e6e6e6; }
+.hljs-meta,
+.hljs-meta .hljs-keyword { color: #e59ab7; }
+.hljs-operator,
+.hljs-punctuation { color: #c9c9c9; }
+.hljs-deletion { color: #ff9a9a; background: rgba(255, 0, 0, 0.1); }
+
+.artigo table {
+  display: block;
+  width: 100%;
+  margin-top: var(--ritmo);
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  line-height: 1.35;
+}
+
+.artigo th,
+.artigo td {
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.artigo th {
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+}
+
+/* Telas menores: uma coluna, com largura de leitura confortável */
+@media (max-width: 1100px) {
+  :root { --borda: max(var(--margem), calc((100% - 640px) / 2)); }
+  .artigo {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 56px;
+  }
+  .artigo .coluna { width: 100%; max-width: 640px; margin-inline: auto; }
+}
+
+/* ===== Celular (design de 390 x 844) ===== */
+@media (max-width: 700px) {
+  :root {
+    --titulo: 38px;
+    --sub1: 28px;
+    --sub2: 22px;
+    --sub3: 19px;
+    --texto: 17px;
+    --margem: 32px;
+    --topo: 32px;
+    --base: 32px;
+    --ritmo: 18px;
+  }
+
+  /* faixas fixas para o texto não passar por baixo dos ícones */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    background: var(--grafite);
+    z-index: 1;
+    pointer-events: none;
+  }
+  body::before { top: 0; height: 72px; }
+  body::after  { bottom: 0; height: 68px; }
+
+  .menu nav { min-width: 0; }
+  .menu[open] { right: 12px; } /* aberto no celular, cobre a largura toda e esconde o texto de trás */
+
+  .baixar { box-shadow: none; }
+
+  .artigo {
+    padding: 104px var(--margem) 100px;
+    row-gap: 48px;
+  }
+
+  .coluna > * + * { margin-top: 36px; }
+  .artigo h1 { margin-bottom: 12px; }
+  .artigo p.artigo-meta { column-gap: 10px; margin-bottom: 24px; font-size: 10px; }
+  .artigo-meta > time { flex-basis: 100%; }
+  .artigo-meta > * + *::before { content: none; }
+  .artigo-meta > span + span::before {
+    content: "·";
+    display: inline-block;
+    margin-right: 8px;
+    opacity: 0.6;
+  }
+  .artigo h2 { margin: 24px 0 20px; }
+  .artigo h3 { margin: 24px 0 18px; }
+  .artigo h4 { margin: 20px 0 10px; }
+
+  .pdf-preview {
+    width: calc(100vw - 16px);
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
+    border-radius: 8px;
+  }
+  .pdf-preview-topo { padding: 10px 12px; }
+  .pdf-preview-titulo { font-size: 13px; }
+  .pdf-preview-baixar,
+  .pdf-preview-fechar {
+    min-height: 32px;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+  .pdf-preview-paginas { padding: 10px; gap: 10px; }
+}
+
+/* Ícones pequenos: mesmas medidas do index.html em @media (max-width: 600px)
+   (menu 24 x 17 e seta com 16,5 x 20) */
+@media (max-width: 600px) {
+  .menu summary { width: 24px; height: 17px; }
+  .menu summary .icone-desktop { display: none; }
+  .menu summary .icone-mobile { display: block; }
+
+  .menu[open] .icone-mobile .barra   { transform: scaleX(0.633); }
+  .menu[open] .icone-mobile .barra-1 { transform: translateX(8.8px) scaleX(0.633); }
+  .menu[open] .icone-mobile .barra-2 { transform: translateX(4.4px) scaleX(0.633); }
+
+  .baixar { width: 18px; height: 19.5px; }
+  .voltar img { width: 17px; height: 14px; }
+  .topo img { width: 14px; height: 17px; }
+}
+
+@media (max-width: 600px) and (hover: hover) {
+  .menu summary:hover .icone-mobile .barra   { transform: scaleX(0.633); }
+  .menu summary:hover .icone-mobile .barra-1 { transform: translateX(8.8px) scaleX(0.633); }
+  .menu summary:hover .icone-mobile .barra-2 { transform: translateX(4.4px) scaleX(0.633); }
+}
+
+/* ===== Telas muito grandes (2K e 4K): coluna e letras um pouco maiores ===== */
+@media (min-width: 2200px) {
+  :root {
+    --titulo: 68px;
+    --sub1: 44px;
+    --sub2: 32px;
+    --sub3: 24px;
+    --texto: 24px;
+    --margem: 96px;
+    --vao: 112px;
+    --largura: 1780px;
+    --topo: 72px;
+    --base: 80px;
+    --ritmo: 28px;
+  }
+
+  .artigo { padding-top: 150px; padding-bottom: 140px; }
+  .coluna > * + * { margin-top: 56px; }
+  .artigo h1 { margin-bottom: 34px; }
+  .artigo h2 { margin: 38px 0; }
+  .artigo h3 { margin: 38px 0; }
+  .artigo h4 { margin: 34px 0 20px; }
+}
+
+/* Rolagem suave ao clicar nas âncoras do menu (respeita reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Acessibilidade: quem prefere menos movimento não vê as transições */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ===== PDF: fundo branco, sem menu, sem ícones e em coluna única ===== */
+@media print {
+  @page { margin: 18mm; }
+
+  :root {
+    --titulo: 24pt;
+    --sub1: 17pt;
+    --sub2: 14pt;
+    --sub3: 12pt;
+    --texto: 11pt;
+    --ritmo: 8px;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+    line-height: 1.45;
+    -webkit-font-smoothing: auto;
+  }
+
+  body::before, body::after { display: none; }
+  .menu, .baixar, .voltar, .topo, .lightbox, .lightbox[open], .pdf-preview, .pdf-preview[open], .pular, .ancora, .copiar-codigo { display: none; }
+  .artigo .ancora { display: none; }
+
+  .artigo {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .artigo .coluna { max-width: none; margin: 0; }
+  .artigo .coluna + .coluna { margin-top: 24px; }
+
+  .coluna > * + * { margin-top: 18px; }
+  .artigo h1 { margin: 0 0 6px; break-after: avoid; }
+  .artigo p.artigo-meta { margin: 0 0 16px; font-size: 9pt; opacity: 0.8; }
+  .artigo h2 { margin: 16px 0 8px; }
+  .artigo h3 { margin: 14px 0 6px; }
+  .artigo h4 { margin: 12px 0 4px; }
+  .artigo h1, .artigo h2, .artigo h3, .artigo h4 { color: #111; break-after: avoid; }
+
+  .artigo p { font-size: var(--texto); line-height: 1.45; }
+  .artigo p + p { margin-top: var(--ritmo); }
+  .artigo a { color: #111; text-decoration-color: currentColor; }
+
+  .artigo code { background: #eee; color: #111; }
+  .artigo pre { background: #f5f5f5; font-size: 0.82em; line-height: 1.5; }
+  .artigo pre code { background: none; }
+  .artigo .bloco-codigo { border: 1px solid #ddd; background: #f5f5f5; }
+  .artigo .bloco-codigo pre { background: transparent; }
+  .artigo .codigo-topo { border-bottom-color: #ddd; background: #eee; }
+  .artigo .codigo-linguagem { color: #444; opacity: 1; }
+  .artigo .hljs { color: #111; }
+  .artigo .hljs-comment, .artigo .hljs-quote { color: #555; }
+  .artigo .hljs-keyword, .artigo .hljs-selector-tag, .artigo .hljs-literal, .artigo .hljs-doctag { color: #5b2d8e; }
+  .artigo .hljs-string, .artigo .hljs-regexp, .artigo .hljs-addition { color: #1f6b3b; }
+  .artigo .hljs-number, .artigo .hljs-symbol, .artigo .hljs-bullet { color: #9a4b00; }
+  .artigo .hljs-title, .artigo .hljs-title.function_, .artigo .hljs-section { color: #1a5a85; }
+  .artigo .hljs-type, .artigo .hljs-built_in, .artigo .hljs-class .hljs-title { color: #7a5c00; }
+  .artigo .hljs-attr, .artigo .hljs-attribute, .artigo .hljs-variable, .artigo .hljs-template-variable, .artigo .hljs-params { color: #222; }
+  .artigo .hljs-meta, .artigo .hljs-meta .hljs-keyword { color: #8a2f56; }
+  .artigo .hljs-operator, .artigo .hljs-punctuation { color: #333; }
+  .artigo .hljs-deletion { color: #a11; background: #fdd; }
+  .artigo blockquote { border-color: #999; }
+  .artigo th, .artigo td { border-color: #999; }
+  .artigo th { background: #eee; }
+
+  /* Imagens: todas entram no PDF, proporcionais e sem cortar */
+  .artigo .figura {
+    margin-top: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .artigo .midia {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 160mm;
+    margin: 12px auto 0;
+    aspect-ratio: auto;
+    background: transparent;
+    object-fit: contain;
+  }
+  .artigo .figura .midia { margin-top: 0; }
+  .artigo .figura figcaption {
+    margin-top: 6px;
+    color: #333;
+    font-size: 9pt;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .artigo .figura figcaption small {
+    margin-top: 2px;
+    color: #444;
+    font-size: 8pt;
+    opacity: 1;
+  }
+
+  /* Vídeos no PDF: local vira placeholder; externo vira apenas o link clicável */
+  .artigo .figura-video video,
+  .artigo .figura-video iframe,
+  .artigo iframe.midia {
+    display: none;
+  }
+  .artigo .video-impressao { display: block; }
+  .artigo .video-impressao img { display: block; }
+  .artigo .video-impressao--link {
+    margin-top: 6px;
+    font-size: 10pt;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .artigo .video-impressao--link a {
+    color: #111;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+  }
+
+  ::selection { background: none; color: inherit; }
+}

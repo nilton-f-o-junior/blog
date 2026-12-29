@@ -1,0 +1,9 @@
+# Dependências e saída do build (o site é gerado no CI)
+node_modules/
+dist/
+
+# Configuração local da CLI da Vercel
+.vercel/
+
+# Sistema
+.DS_Store

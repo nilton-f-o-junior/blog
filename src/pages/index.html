@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design &amp; Desenvolvimento</title>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="hero">
+
+    <!-- Menu: aparece fora da página inicial -->
+    <details class="menu">
+      <summary aria-label="Abrir menu"><svg class="icone-desktop" aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" fill="#fff"><rect class="barra barra-1" x="0" y="0" width="32" height="5.333" rx="2.667"/><rect class="barra barra-2" x="0" y="9.333" width="32" height="5.333" rx="2.667"/><rect class="barra barra-3" x="0" y="18.667" width="32" height="5.333" rx="2.667"/></svg><svg class="icone-mobile" aria-hidden="true" width="24" height="17" viewBox="0 0 24 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="barra barra-1" d="M23.25 0C23.6642 0 24 0.671573 24 1.5C24 2.32843 23.6642 3 23.25 3H0.75C0.335786 3 0 2.32843 0 1.5C0 0.671573 0.335786 0 0.75 0H23.25Z" fill="white"/><path class="barra barra-2" d="M23.25 7C23.6642 7 24 7.67157 24 8.5C24 9.32843 23.6642 10 23.25 10H0.75C0.335786 10 0 9.32843 0 8.5C0 7.67157 0.335786 7 0.75 7H23.25Z" fill="white"/><path class="barra barra-3" d="M23.25 14C23.6642 14 24 14.6716 24 15.5C24 16.3284 23.6642 17 23.25 17H0.75C0.335786 17 0 16.3284 0 15.5C0 14.6716 0.335786 14 0.75 14H23.25Z" fill="white"/></svg></summary>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#design">Design</a>
+        <a href="#desenvolvimento">Desenvolvimento</a>
+        <a href="#artigos">Artigos</a>
+      </nav>
+    </details>
+
+    <button type="button" class="seta seta--cima" data-direcao="cima" aria-label="Página acima">
+      <img src="assets/icons/seta-cima-icon.svg" alt="">
+    </button>
+
+    <!-- Cenas: ficam empilhadas no mesmo lugar e só uma aparece -->
+    <div class="cenas" aria-live="polite">
+      <h1 class="titulo ativa" data-cena="inicio">
+        <span class="linha">Design<img class="estrela" src="assets/icons/estrela-icon.svg" alt=""></span>
+        <span class="linha">Desen<span class="chave">}</span></span>
+      </h1>
+
+      <h2 class="titulo" data-cena="design">
+        <span class="linha">Design<img class="estrela" src="assets/icons/estrela-icon.svg" alt=""></span>
+      </h2>
+
+      <h2 class="titulo" data-cena="desenvolvimento">
+        <span class="linha">Desen<span class="chave">}</span></span>
+      </h2>
+
+      <h2 class="titulo titulo--artigo titulo--design" data-cena="artigos-design">
+        <a class="artigo-link" href="artigo-design-centrado-no-usuario-travis-lowdermilk.html" aria-label="Design Centrado no Usuário">
+          <span class="linha" aria-hidden="true">Design</span>
+          <span class="linha" aria-hidden="true">Centrado</span>
+          <span class="linha" aria-hidden="true">no Usuário<span class="chave">}</span></span>
+        </a>
+      </h2>
+
+      <h2 class="titulo titulo--artigo titulo--design" data-cena="artigos-design-ux">
+        <a class="artigo-link" href="artigo-experiencia-do-usuario-ux-cesar-ricardo-stati-camila-freitas-sarmento.html" aria-label="Experiência do Usuário UX">
+          <span class="linha" aria-hidden="true">Experiência</span>
+          <span class="linha" aria-hidden="true">do Usuário</span>
+          <span class="linha" aria-hidden="true">UX<span class="chave">}</span></span>
+        </a>
+      </h2>
+
+      <h2 class="titulo titulo--artigo" data-cena="artigos">
+        <a class="artigo-link" href="artigo-rust-memoria.html" aria-label="Memória">
+          <span class="linha" aria-hidden="true">Memória<span class="chave">}</span></span>
+        </a>
+      </h2>
+
+      <h2 class="titulo titulo--artigo" data-cena="artigos-colecoes">
+        <a class="artigo-link" href="artigo-rust-collections.html" aria-label="Coleções">
+          <span class="linha" aria-hidden="true">Coleções<span class="chave">}</span></span>
+        </a>
+      </h2>
+
+      <h2 class="titulo titulo--artigo" data-cena="artigos-variaveis">
+        <a class="artigo-link" href="artigo-rust-variables.html" aria-label="Variáveis">
+          <span class="linha" aria-hidden="true">Variáveis<span class="chave">}</span></span>
+        </a>
+      </h2>
+    </div>
+
+    <nav class="redes" aria-label="Redes sociais">
+      <!-- Troque os "#" pelos links dos seus perfis -->
+      <a href="#" aria-label="LinkedIn"><img class="icone-linkedin" src="assets/icons/linkedin-icon.svg" alt=""></a>
+      <a href="#" aria-label="GitHub"><img class="icone-github" src="assets/icons/github-icon.svg" alt=""></a>
+      <a href="#" aria-label="Behance"><img class="icone-behance" src="assets/icons/behance-icon.svg" alt=""></a>
+    </nav>
+
+    <button type="button" class="seta seta--baixo" data-direcao="baixo" aria-label="Próxima página">
+      <img src="assets/icons/seta-baixo-icon.svg" alt="">
+    </button>
+
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

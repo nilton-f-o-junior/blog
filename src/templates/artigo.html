@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{titulo}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/artigo.css">
+</head>
+<body{{bodyAttrs}}>
+
+  <a class="pular" href="#artigo">Pular para o artigo</a>
+
+  <!-- Menu: fica fixo no canto superior esquerdo -->
+  <details class="menu">
+    <summary aria-label="Abrir menu"><svg class="icone-desktop" aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" fill="#fff"><rect class="barra barra-1" x="0" y="0" width="32" height="5.333" rx="2.667"/><rect class="barra barra-2" x="0" y="9.333" width="32" height="5.333" rx="2.667"/><rect class="barra barra-3" x="0" y="18.667" width="32" height="5.333" rx="2.667"/></svg><svg class="icone-mobile" aria-hidden="true" width="24" height="17" viewBox="0 0 24 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="barra barra-1" d="M23.25 0C23.6642 0 24 0.671573 24 1.5C24 2.32843 23.6642 3 23.25 3H0.75C0.335786 3 0 2.32843 0 1.5C0 0.671573 0.335786 0 0.75 0H23.25Z" fill="white"/><path class="barra barra-2" d="M23.25 7C23.6642 7 24 7.67157 24 8.5C24 9.32843 23.6642 10 23.25 10H0.75C0.335786 10 0 9.32843 0 8.5C0 7.67157 0.335786 7 0.75 7H23.25Z" fill="white"/><path class="barra barra-3" d="M23.25 14C23.6642 14 24 14.6716 24 15.5C24 16.3284 23.6642 17 23.25 17H0.75C0.335786 17 0 16.3284 0 15.5C0 14.6716 0.335786 14 0.75 14H23.25Z" fill="white"/></svg></summary>
+    <nav>
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#design">Design</a>
+      <a href="index.html#desenvolvimento">Desenvolvimento</a>
+      <a href="index.html#artigos">Artigos</a>
+      <div class="menu-titulos">
+        {{menuTitulos}}
+      </div>
+    </nav>
+  </details>
+
+  <!-- Baixar: fica fixo no canto superior direito -->
+  {{botaoBaixar}}
+
+  <!-- Voltar: fica fixo no canto inferior esquerdo -->
+  <a class="voltar" href="{{voltar}}" aria-label="Voltar para os artigos">
+    <img src="assets/icons/voltar-icon.svg" alt="">
+  </a>
+
+  <!-- Topo: fica fixo no canto inferior direito -->
+  <a class="topo" href="#" aria-label="Voltar ao início do artigo">
+    <img src="assets/icons/seta-cima-icon.svg" alt="">
+  </a>
+
+  {{pdfPreview}}
+
+  <main class="artigo" id="artigo" tabindex="-1">
+    <div class="coluna">
+      <h1 id="topo">{{titulo}}</h1>
+      {{meta}}
+
+{{coluna1}}
+    </div>
+
+    <div class="coluna">
+{{coluna2}}
+    </div>
+  </main>
+
+  <script src="js/artigo.js" defer></script>
+</body>
+</html>

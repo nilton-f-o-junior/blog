@@ -2,10 +2,8 @@
 	<img src="img/git-blog.png">
 </p>
 
-<p align="center">
-  Um blog pessoal dedicado a tornar a programação acessível para todos,<br>
-  com artigos práticos e didáticos sobre desenvolvimento de software.
-</p>
+> Um blog pessoal dedicado a tornar a programação acessível para todos, com artigos práticos e didáticos sobre desenvolvimento de software.
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Atualizado-31%2F12%2F26-cba6f7" alt="Atualizado em 31/12/26">

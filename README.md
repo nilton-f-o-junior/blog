@@ -8,10 +8,6 @@
 </p>
 
 <p align="center">
-  <a href="https://foj-dev.vercel.app/"><strong>🌐 Acessar o blog</strong></a>
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/Atualizado-31%2F12%2F26-cba6f7" alt="Atualizado em 31/12/26">
   <img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 20 ou superior">
   <img src="https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white" alt="Deploy na Vercel">
@@ -37,6 +33,8 @@ Este blog foi criado para compartilhar conhecimento de forma **simples e acessí
 - Muitas imagens e exemplos visuais;
 - Organização intuitiva;
 - Explicações práticas e diretas.
+
+Acesse: https://foj-dev.vercel.app/
 
 ## 📚 Conteúdo
 
